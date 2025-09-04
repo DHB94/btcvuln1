@@ -1,0 +1,51 @@
+[Unit]
+Description=Autonomous Multi-Chain Cryptanalytic Hunter
+Documentation=https://github.com/cryptanalyst/autonomous-hunter
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/workspaces/rsz
+ExecStart=/workspaces/rsz/start_autonomous_hunter.sh start
+ExecStop=/workspaces/rsz/start_autonomous_hunter.sh stop
+ExecReload=/workspaces/rsz/start_autonomous_hunter.sh restart
+
+# Restart policy
+Restart=always
+RestartSec=30
+TimeoutStartSec=60
+TimeoutStopSec=30
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+MemoryMax=2G
+CPUQuota=80%
+
+# Security settings
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/workspaces/rsz
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictRealtime=true
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=autonomous-hunter
+
+# Environment
+Environment=PYTHONPATH=/workspaces/rsz
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
+Alias=cryptanalytic-hunter.service

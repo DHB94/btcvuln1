@@ -1,0 +1,54 @@
+{
+  "harvester": {
+    "T": 20000,
+    "harvest_interval": 30,
+    "blocks_per_harvest": 10,
+    "worker_threads": 4,
+    "analysis_threads": 2,
+    "max_queue_size": 1000,
+    "vulnerability_threshold": 30,
+    "continuous_mode": true,
+    "enable_real_attacks": false
+  },
+  "network": {
+    "node_urls": [
+      "https://nodes.wavesnodes.com",
+      "https://nodes-testnet.wavesnodes.com",
+      "https://node.waves.exchange",
+      "https://wavesnode1.wavesnodes.com"
+    ],
+    "request_timeout": 10,
+    "rate_limit_ms": 100,
+    "max_retries": 3,
+    "health_check_interval": 300
+  },
+  "targets": {
+    "high_activity_addresses": [
+      "3PEktVux2RhchSN63DjX1VW7AggTnbWkVzT",
+      "3PQ8bp1aoqHQo3icNqFv6VM36V1jzPeaUWv",
+      "3PHrJBqovVBZgVgLUKh4TMj5wjC1wS6iHY9",
+      "3P8pGyzZL9AUuFs9YRYPDV3vm73T48ptZxs"
+    ],
+    "monitor_new_addresses": true,
+    "min_activity_threshold": 50
+  },
+  "alerts": {
+    "alert_on_vulnerability": true,
+    "email_alerts": false,
+    "webhook_url": "",
+    "slack_webhook": "",
+    "alert_threshold": 0.8
+  },
+  "database": {
+    "path": "waves_signatures_auto.db",
+    "backup_interval": 3600,
+    "backup_retention_days": 30,
+    "vacuum_interval": 86400
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "waves_harvester.log",
+    "max_size_mb": 100,
+    "backup_count": 5
+  }
+}
